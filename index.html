@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Harry Potter Wiki</title>
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/gokuStyle.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap" rel="stylesheet">
+  <script src="js/vue3.js"></script>
+  <script src="js/axios.min.js"></script>
+</head>
+
+<body>
+
+<div id="app">
+
+  <header class="header text-center text-white d-flex align-items-center justify-content-center">
+    <div>
+      <h1>HARRY POTTER WIKI</h1>
+      <p class="autor">Creado por Méndez Citlalli</p>
+    </div>
+  </header>
+
+  <div class="container my-4">
+
+    <div class="row mb-3">
+
+      <div class="col-md-6">
+        <input type="text" class="form-control" placeholder="Buscar personaje..." v-model="busqueda">
+      </div>
+
+      <div class="col-md-6">
+        <select class="form-select shadow" v-model="filtro">
+          <option value="">Todos</option>
+          <option value="students">Estudiantes</option>
+          <option value="staff">Profesores</option>
+          <option value="gryffindor">Gryffindor</option>
+          <option value="slytherin">Slytherin</option>
+          <option value="ravenclaw">Ravenclaw</option>
+          <option value="hufflepuff">Hufflepuff</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="mb-4">
+      <div class="progress">
+        <div class="progress-bar bg-warning" role="progressbar" v-bind:style="'width:' + porcentaje + '%'" style="color: rgb(4, 11, 104);">
+          {{ personajesFiltrados.length }} / {{ personajes.length }}
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 mb-4 justify-content-center" v-for="personaje in personajesFiltrados">
+        <div class="card carta h-100 text-center">
+          <img v-bind:src="personaje.image" class="card-img-top">
+          <div class="card-body">
+            <h5 v-text="personaje.name"></h5>
+            <p><b>Alternate names:</b> {{ personaje.alternate_names.join(', ') }}</p>
+                <p><b>Species:</b> {{ personaje.species }}</p>
+                <p><b>Gender:</b> {{ personaje.gender }}</p>
+                <p><b>House:</b> {{ personaje.house }}</p>
+                <p><b>Blood:</b> {{ personaje.ancestry }}</p>
+            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modal" @click="verMas(personaje)">
+              Ver más
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h5>{{ seleccionado.name }}</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img v-bind:src="seleccionado.image" class="img-fluid mb-3">
+          <p><b>Alternate:</b> {{ seleccionado.alternate_names }}</p>
+          <p><b>Species:</b> {{ seleccionado.species }}</p>
+          <p><b>Gender:</b> {{ seleccionado.gender }}</p>
+          <p><b>House:</b> {{ seleccionado.house }}</p>
+          <p><b>Blood:</b> {{ seleccionado.ancestry }}</p>
+          <p><b>Birth:</b> {{ seleccionado.dateOfBirth }}</p>
+          <p v-if="seleccionado.wizard">Wizard</p>
+          <p><b>Patronus:</b> {{ seleccionado.patronus }}</p>
+          <p v-if="seleccionado.hogwartsStudent"><i><b>Hogwarts Student</b></i></p>
+          <p v-if="seleccionado.hogwartsStaff"><i><b>Hogwarts Professor</b></i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <footer class="footer">
+        Universidad Tecnologica de León - LEVN504 - Méndez Salazar Citlalli Alejandra
+    </footer>
+
+</div>
+
+<script src="js/funciones.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
